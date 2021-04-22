@@ -1,4 +1,4 @@
-Before we get started, do take note that we are using ROS2 Foxy on Ubuntu 20.04.2 LTS and a RaspberryPi 3. We will be going through step-by=step on how to set-up the ROS environment for both the computer as well as the Pi.
+Before we get started, do take note that we are using ROS2 Foxy on Ubuntu 20.04.2 LTS and a RaspberryPi 3. We will be going through step-by-step on how to set-up the ROS environment for both the computer as well as the Pi.
 
 
 ##Installation Of Required OS and Packages
