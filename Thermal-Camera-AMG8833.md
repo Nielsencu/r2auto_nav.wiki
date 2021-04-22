@@ -16,18 +16,17 @@ Now we need to run and install the setup.py file
 
         sudo pip3 install setup.py
 Now we have the AMG88xx module installed and loaded. With this, we can go ahead and copy-paste the Aiming.py file in our repository.
+## The Aiming Script ##
+Aiming.py should be initialised before we start the autonomous navigation scripts. The Aiming.py script will be loaded onto the Rpi itself and will be communicating with the computer that later runs the navigation script.
 
-Aiming.py:
-`import RPi.GPIO as GPIO
+`
+import RPi.GPIO as GPIO
 import sys
 import os.path
 sys.path.append(os.path.join(os.path.dirname(__file__),'..')) # this is done for the AMG88xx folder (you may have to rewrite this to include the path of your AMG file)
 from Adafruit_AMG88xx import Adafruit_AMG88xx
 from time import sleep
 import time
-import matplotlib as mpl
-mpl.use('tkagg') # to enable real-time plotting in Raspberry Pi
-import matplotlib.pyplot as plt
 import numpy as np
 from pprint import pprint
 import Stepper_Test as stepper
