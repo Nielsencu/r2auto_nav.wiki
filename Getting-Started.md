@@ -1,14 +1,11 @@
-#Group 8 Autonomous Navigation Turtlebot With IR Detecting Ping-Pong Cannon
+## Group 8 Autonomous Navigation Turtlebot With IR Detecting Ping-Pong Cannon
 
-Group 8 has recorded the steps required to get an up-and-running turtlebot 
-required for autonomous navigation,mapping,detection via IR,aiming and firing of
-ping pong ball(Versions of repos and libraries mentioned are 
-the most updated at the time this documentation is written. Any further releases
-may not be entirely supported)
+Group 8 has recorded the steps required to get an up-and-running turtlebot required for autonomous navigation,mapping,detection via IR,aiming and firing of a ping pong ball(Versions of repos and libraries mentioned are the most updated at the time this documentation is written. Any further releases may not be entirely supported)
 
+## Description of this Page
+This page is for those that want to replicate our project entirely from scratch.
 
-
-##Installation Of Required OS and Packages
+## Installation Of Required OS and Packages
 
 Using the IMG file provided, follow the instructions in the link provided to get your OS up.
 
@@ -21,11 +18,9 @@ Installation Instructions:(https://ubuntu.com/tutorials/install-ubuntu-desktop#1
 
 Using the bash terminal, we can now install ROS 2 Foxy Fitzroy
 
-```bash
-wget https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_tools/master/install_ros2_foxy.sh
-sudo chmod 755 ./install_ros2_foxy.sh
-bash ./install_ros2_foxy.sh
-```
+        wget https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_tools/master/install_ros2_foxy.sh
+        sudo chmod 755 ./install_ros2_foxy.sh
+        bash ./install_ros2_foxy.sh
 
 #Install ROS 2 dependencies: Gazebo11, Cartographer and Navigation2
 
