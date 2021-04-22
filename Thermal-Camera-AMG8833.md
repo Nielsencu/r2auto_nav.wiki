@@ -4,7 +4,7 @@ This page is for those that are intending to use the AMG8833 in this project. We
 You can take a look at the wiring provided by Adafruit.
 Ensure that wiring is proper (https://learn.adafruit.com/adafruit-amg8833-8x8-thermal-camera-sensor/raspberry-pi-thermal-camera)
 
-## Integration of Python Library ##
+## Integration of Python Library ## 
 Ensure that git is installed on your Rpi
 
         sudo apt-get install git
@@ -15,7 +15,26 @@ We are going to git clone the AMG88xx adafruit library
 Now we need to run and install the setup.py file
 
         sudo pip3 install setup.py
+## Configuration of library ##
+To verify that sensor is plugged correctly,
+```bash
+sudo i2cdetect -y 1
+```
+You should see that it is connected to the bus 0x69
+Let us change the baudrate so that the rpi can communicate with the sensor
+```
+sudo nano /boot/config.txt
+```
+Ensure that the following is present:
+```
+dtparam=i2c_arm=on,i2c_arm_baudrate=400000
+```
+Now reboot the pi
+```
+reboot
+```
 Now we have the AMG88xx module installed and loaded. With this, we can go ahead and copy-paste the Aiming.py file in our repository.
+
 ## The Aiming Script ##
 Aiming.py should be initialised before we start the autonomous navigation scripts. The Aiming.py script will be loaded onto the Rpi itself and will be communicating with the computer that later runs the navigation script.
 
