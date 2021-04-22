@@ -1,5 +1,5 @@
 ## Description of this page ## 
-This page is for those that are intending to use the AMG8833 in this project. We will be covering library installations as well as the code itself.
+This page is for those that are intending to use the Adafruit AMG8833 thermal camera in this project. We will be covering library installations as well as the code itself.
 ## Assembly ##
 You can take a look at the wiring provided by Adafruit.
 Ensure that wiring is proper (https://learn.adafruit.com/adafruit-amg8833-8x8-thermal-camera-sensor/raspberry-pi-thermal-camera)
