@@ -1,11 +1,11 @@
-## Group 8 Autonomous Navigation Turtlebot With IR Detecting Ping-Pong Cannon
+# EG2310 Group 8 Autonomous Navigation Turtlebot With IR Detecting Ping-Pong Cannon #
 
 Group 8 has recorded the steps required to get an up-and-running turtlebot required for autonomous navigation,mapping,detection via IR,aiming and firing of a ping pong ball(Versions of repos and libraries mentioned are the most updated at the time this documentation is written. Any further releases may not be entirely supported)
 
-## Description of this Page
+## Description of this Page ##
 This page is for those that want to replicate our project entirely from scratch.
 
-## Installation Of Required OS and Packages
+# Installation Of Required OS and Packages #
 
 Using the IMG file provided, follow the instructions in the link provided to get your OS up.
 
@@ -22,7 +22,7 @@ Using the bash terminal, we can now install ROS 2 Foxy Fitzroy
         sudo chmod 755 ./install_ros2_foxy.sh
         bash ./install_ros2_foxy.sh
 
-#Install ROS 2 dependencies: Gazebo11, Cartographer and Navigation2
+## Install ROS 2 dependencies: Gazebo11, Cartographer and Navigation2 ##
 
 	
 	sudo apt-get install ros-foxy-gazebo-*
@@ -34,7 +34,7 @@ Using the bash terminal, we can now install ROS 2 Foxy Fitzroy
 	sudo apt install ros-foxy-nav2-bringup
 
 
-#Install Turtlebot3 Packages
+## Install Turtlebot3 Packages ##
 
 	
 	source ~/.bashrc
@@ -43,7 +43,7 @@ Using the bash terminal, we can now install ROS 2 Foxy Fitzroy
 	sudo apt install ros-foxy-turtlebot3
 	
 
-#Setting up your ROS Environment
+# Setting up your ROS Environment #
 
 ROS uses the Data Distribution Service (DDS) to communicate. Your Domain ID 
 does not have to follow ours but it is best to to get the most optimal results.
@@ -54,7 +54,7 @@ does not have to follow ours but it is best to to get the most optimal results.
 	source ~/.bashrc
 
 	
-#SSH Setup (With AWS)
+## SSH Setup (With AWS) ##
 We will primarily be using SSH to access the Rpi. For this, it is optimal to have our local network set up with a static ip address. However, we decided to
 use a virtual machine (VM) set up on an Amazon Web Server (AWS) due to DHCP in the school network.
 
@@ -202,7 +202,7 @@ They can copy the contents of the id_rsa.pub and share it with you via email. Yo
 	nano ~/.ssh/authorized_keys
 
 
-###Setting up of RPis for Turtlebot
+# Setting up of RPis for Turtlebot #
 
 Download Ubuntu 20.04.1(Focal) Preinstalled Server image(http://cdimage.ubuntu.com/ubuntu-server/focal/daily-preinstalled/current/)
 We need to burn the .img file to a microsd card.
@@ -212,16 +212,15 @@ This will burn your .img file onto your microsd card
 Insert your microsd card into the Rpi, connect a keyboard,external display and 
 the power cable to their relevant ports.
 
-#Configure your Rpi
-
-
-
+## Configure your Rpi ##
 Log in with default username(ubuntu) and password(ubuntu). After logged in, system will ask you to change the password.
 Open automatic update setting file.
 
 	sudo nano /etc/apt/apt.conf.d/20auto-upgrades 
+
 Disable automatic updates
-	APT::Periodic::Update-Package-Lists "0";
+	
+        APT::Periodic::Update-Package-Lists "0";
 	APT::Periodic::Unattended-Upgrade "0";
 Save the file and exit
 
@@ -275,7 +274,7 @@ From your laptop, you can now ssh in. The external monitor and keyboard can be d
 
 	ssh ubuntu@<IP Address of RPi>
 
-#Add Swap Space
+## Add Swap Space ##
 
 
 Enter the command below to create 2GB swap space.
@@ -306,7 +305,7 @@ You should see a table something like this:
 	Swap:          2.0G          0B        2.0G
 
 
-#Install ROS Foxy Fitzroy on RPi
+## Install ROS Foxy Fitzroy on RPi ##
 
 Open the Terminal
 
@@ -345,7 +344,7 @@ Install ROS 2 packages
 	echo 'source ~/turtlebot3_ws/install/setup.bash' >> ~/.bashrc
 	source ~/.bashrc
 
-#Environment Setup 
+## Environment Setup ## 
 
 In DDS communication, ROS_DOMAIN_ID must be matched between Remote PC and TurtleBot3 for wireless communication under the same network environment.
 
@@ -356,7 +355,7 @@ Use the following commands.
 	echo 'export ROS_DOMAIN_ID=37 #TURTLEBOT3' >> ~/.bashrc
 	source ~/.bashrc
 
-#OpenCR Setup
+## OpenCR Setup ##
 
 Connect the OpenCR to the Rasbperry Pi using the micro USB cable.
 Install required packages on the Raspberry Pi to upload the OpenCR firmware.
@@ -381,7 +380,7 @@ Upload firmware to the OpenCR.
 	cd ~/opencr_update
 	./update.sh $OPENCR_PORT $OPENCR_MODEL.opencr
 
-#Optimisations
+# Optimisations #
 
 we will remove the need to plug a monitor into your R-Pi in order to find out its IP address. We will do this by creating a script that will be run during startup to send the R-Pi’s IP address to your AWS instance.
 
@@ -504,7 +503,7 @@ Once your project members are able to ssh in,change the password:
 	passwd
 
 
-###Creating an environment for Python Scripts
+## Creating an environment for Python Scripts ##
 
 First, we will create a Python program that publishes information from the R-Pi on the TurtleBot, and a separate Python program that subscribes to that information on your laptop.
 
@@ -572,7 +571,7 @@ You should now see the following:
 	...
 
 
-##Testing out ROS Scripts
+# Testing out ROS Scripts #
 
 We will look at the occupancy map produced by SLAM. 
 
@@ -601,7 +600,7 @@ If you have group mates,they should enter the following:
 
 Rebuild the auto_nav package again using colcon.
 
-#Using SLAM
+## Using SLAM ##
 
 We can now run SLAM given the alias we set earlier:
 
@@ -616,7 +615,7 @@ Start the following script on another tab on your laptop:
 	ros2 run auto_nav r2occupancy
 
 
-#Using Gazebo
+## Using Gazebo ##
 
 One good way to test your code is to run it through the Gazebo simulator environment, which you can install on your laptop by doing:
 
