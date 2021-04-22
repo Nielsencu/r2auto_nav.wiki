@@ -1,4 +1,11 @@
-Before we get started, do take note that we are using ROS2 Foxy on Ubuntu 20.04.2 LTS and a RaspberryPi 3. We will be going through step-by-step on how to set-up the ROS environment for both the computer as well as the Pi.
+#Group 8 Autonomous Navigation Turtlebot With IR Detecting Ping-Pong Cannon
+
+Group 8 has recorded the steps required to get an up-and-running turtlebot 
+required for autonomous navigation,mapping,detection via IR,aiming and firing of
+ping pong ball(Versions of repos and libraries mentioned are 
+the most updated at the time this documentation is written. Any further releases
+may not be entirely supported)
+
 
 
 ##Installation Of Required OS and Packages
@@ -500,5 +507,145 @@ Add the following to the .bashrc on both R-Pi’s:
 Once your project members are able to ssh in,change the password:
 
 	passwd
+
+
+###Creating an environment for Python Scripts
+
+First, we will create a Python program that publishes information from the R-Pi on the TurtleBot, and a separate Python program that subscribes to that information on your laptop.
+
+In order for the R-Pi to download code from GitHub, add the SSH public key from the RPI to the GitHub account of the person who forked the repository.
+
+Make sure the TurtleBot is connected to the power adaptor and not powered by the battery. 
+
+Do the following on the R-Pi:
+
+	cd ~/turtlebot3_ws/src
+	ros2 pkg create --build-type ament_python py_pubsub
+	cd py_pubsub/py_pubsub
+	wget https://raw.githubusercontent.com/ros2/examples/master/rclpy/topics/minimal_publisher/examples_rclpy_minimal_publisher/publisher_member_function.py
+	cd ..
+
+Edit the package.xml file:
+
+	<export>
+	    <build_type>ament_python</build_type>
+	    <exec_depend>rclpy</exec_depend>
+	    <exec_depend>std_msgs</exec_depend>
+	</export>
+
+Edit the setup.py:
+
+	entry_points={
+		'console_scripts': [
+		        'talker = py_pubsub.publisher_member_function:main',
+		],
+	},
+
+You can now build the package:
+
+	cd ~/turtlebot3_ws
+	colcon build --packages-select py_pubsub
+
+Open a new Terminal window, ssh to the R-Pi, and do the following:
+
+	cd ~/turtlebot3_ws
+	source install/setup.bash
+	ros2 run py_pubsub talker
+
+You should now see the following:
+
+	[INFO] [minimal_publisher]: Publishing: "Hello World: 0"
+	[INFO] [minimal_publisher]: Publishing: "Hello World: 1"
+	[INFO] [minimal_publisher]: Publishing: "Hello World: 2"
+	[INFO] [minimal_publisher]: Publishing: "Hello World: 3"
+	[INFO] [minimal_publisher]: Publishing: "Hello World: 4"
+	...
+
+Open a new Terminal window on your laptop, and run the listener program from your homework :
+
+	cd ~/colcon_ws
+	source install/setup.bash
+	ros2 run py_pubsub listener
+
+You should now see the following:
+
+	[INFO] [minimal_subscriber]: I heard: "Hello World: 10"
+	[INFO] [minimal_subscriber]: I heard: "Hello World: 11"
+	[INFO] [minimal_subscriber]: I heard: "Hello World: 12"
+	[INFO] [minimal_subscriber]: I heard: "Hello World: 13"
+	[INFO] [minimal_subscriber]: I heard: "Hello World: 14"
+	...
+
+
+##Testing out ROS Scripts
+
+We will look at the occupancy map produced by SLAM. 
+
+We will need to install the scipy Python package:
+
+	pip install scipy --user
+
+If you have an older version of Python installed, you might need to do: 
+
+	pip3 install scipy --user
+
+If you do not have the latest version of r2occupancy.py,enter:
+
+	cd ~/colcon_ws/src/auto_nav/auto_nav/
+	git remote add upstream https://github.com/shihchengyen/r2auto_nav.git
+	git fetch upstream
+	git checkout main
+	git merge upstream/main
+	git push
+
+If you have group mates,they should enter the following:
+
+	cd ~/colcon_ws/src/auto_nav/auto_nav/
+	git remote add upstream https://github.com/shihchengyen/r2auto_nav.git
+	git pull
+
+Rebuild the auto_nav package again using colcon.
+
+#Using SLAM
+
+We can now run SLAM given the alias we set earlier:
+
+	rslam
+
+We can also use teleoperation from the alias we created earlier:
+
+	rteleop
+
+Start the following script on another tab on your laptop:
+
+	ros2 run auto_nav r2occupancy
+
+
+#Using Gazebo
+
+One good way to test your code is to run it through the Gazebo simulator environment, which you can install on your laptop by doing:
+
+	cd ~/colcon_ws/src/
+	git clone -b foxy-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+	cd ~/colcon_ws && colcon build --symlink-install
+	echo 'export GAZEBO_MODEL_PATH=~/colcon_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models' >> ~/.bashrc
+	source ~/.bashrc
+
+You can now launch a virtual world by doing:
+
+	ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+
+In a separate window or tab, launch SLAM:
+
+	ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True
+
+Note the different arguments used here versus the ones used in the rslam alias that we created in the S1 Lab. You might want to create an alias in your .bashrc so you can launch this easily in the future (e.g. grslam).
+
+In yet another window or tab, launch rteleop.
+
+You should now be able to move the TurtleBot in the simulator by typing commands in the rteleop window. You should also see the SLAM map update in the RViz window started by rslam.
+
+
+
 
 
