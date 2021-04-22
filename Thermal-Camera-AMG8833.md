@@ -19,7 +19,7 @@ Now we have the AMG88xx module installed and loaded. With this, we can go ahead 
 ## The Aiming Script ##
 Aiming.py should be initialised before we start the autonomous navigation scripts. The Aiming.py script will be loaded onto the Rpi itself and will be communicating with the computer that later runs the navigation script.
 
-`
+```python
 import RPi.GPIO as GPIO
 import sys
 import os.path
@@ -144,7 +144,7 @@ while(1):
     if condition == "Finished Shooting":
         print("Finished Shooting!!!")
         break
-`
+```
 
 
 
