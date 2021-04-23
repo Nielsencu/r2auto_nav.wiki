@@ -586,7 +586,7 @@ If you have an older version of Python installed, you might need to do:
 If you do not have the latest version of r2occupancy.py,enter:
 
 	cd ~/colcon_ws/src/auto_nav/auto_nav/
-	git remote add upstream https://github.com/shihchengyen/r2auto_nav.git
+	git remote add upstream https://github.com/Nielsencu/r2auto_nav.git
 	git fetch upstream
 	git checkout main
 	git merge upstream/main
@@ -595,7 +595,7 @@ If you do not have the latest version of r2occupancy.py,enter:
 If you have group mates,they should enter the following:
 
 	cd ~/colcon_ws/src/auto_nav/auto_nav/
-	git remote add upstream https://github.com/shihchengyen/r2auto_nav.git
+	git remote add upstream https://github.com/Nielsencu/r2auto_nav.git
 	git pull
 
 Rebuild the auto_nav package again using colcon.
