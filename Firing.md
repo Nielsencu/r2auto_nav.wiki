@@ -1,6 +1,8 @@
 ## Description of This Page ##
 The Firing script is fairly easy to follow. Edit the pins according to your liking.
 
+Script is located in `finalised/shoot1.py`.
+
 ## Firing Script ##
 ```python3
 import RPi.GPIO as GPIO
