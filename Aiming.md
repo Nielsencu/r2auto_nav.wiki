@@ -36,6 +36,8 @@ reboot
 Now we have the AMG88xx module installed and loaded. With this, we can go ahead and copy-paste the Aiming.py file in our repository.
 
 ## The Aiming Script ##
+Aiming script is located in `finalised/Aimingwifcoms.py`.
+
 Aimingwifcoms.py should be initialised before we start the autonomous navigation scripts. The Aiming.py script will be loaded onto the Rpi itself and will be communicating with the computer that later runs the navigation script.
 
 ```python
